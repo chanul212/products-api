@@ -12,8 +12,11 @@ public class ProductService {
     private Long nextId = 1L;
 
     public ProductService() {
-        addProduct(new DigitalProduct(null, "E-book", 9.99, "/dl/1", 4.2));
-        addProduct(new PhysicalProduct(null, "Monitor", 249.99, 5.4, "60x40"));
+        DigitalProduct ebook = new DigitalProduct(null, "E-book", 9.99, "/dl/1", 4.2);
+        PhysicalProduct monitor = new PhysicalProduct(null, "Monitor", 249.99, 5.4, "60x40");
+        addProduct(ebook);
+        addProduct(monitor);
+        addProduct(new BundleProduct(null, "Home Office Pack", 245.00, List.of(ebook, monitor)));
     }
 
     public List<Product> getAllProducts() {
@@ -43,8 +46,10 @@ public class ProductService {
     }
 
     public List<String> getAllSummaries() {
-        return products.stream()
-                .map(Product::getSummary)
-                .toList();
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
     }
 }

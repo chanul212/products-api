@@ -30,9 +30,16 @@ class PhysicalProduct {
     + getDiscountedPrice() : double
 }
 
+class BundleProduct {
+    - items : List<Product>
+    + getSummary() : String
+    + getItems() : List<Product>
+}
+
 ' <|-- generalisation (extends): SOLID line
 Product <|-- DigitalProduct
 Product <|-- PhysicalProduct
+Product <|-- BundleProduct
 
 ' <|.. realisation (implements): DASHED line
 Discountable <|.. DigitalProduct
